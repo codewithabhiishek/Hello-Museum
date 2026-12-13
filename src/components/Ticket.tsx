@@ -247,7 +247,7 @@ export function Ticket() {
                   </div>
                 </article>
               ) : (
-                <div className="w-full max-w-xl rotate-1 border-2 border-dashed border-chalk/25 px-8 py-16 text-center">
+                <div className="w-full max-w-xl rotate-1 border-2 border-dashed border-chalk/25 px-5 py-12 text-center sm:px-8 sm:py-16">
                   <p className="font-display text-2xl font-bold text-chalk/50">
                     Your ticket will appear here
                   </p>

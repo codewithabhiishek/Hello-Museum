@@ -303,7 +303,7 @@ export function Header() {
   return (
     <>
       <ScrollProgress />
-      <header className="fixed inset-x-0 top-0 z-50 border-b border-chalk/10 bg-midnight/85 backdrop-blur-sm">
+      <header className="fixed inset-x-0 top-0 z-50 border-b border-chalk/10 bg-midnight/85 pt-[env(safe-area-inset-top)] backdrop-blur-sm">
         <div className="mx-auto max-w-7xl px-4 sm:px-6">
           <div className="flex items-center justify-between gap-3 py-3">
             <a href="#top" className="group flex shrink-0 items-center gap-2.5">
@@ -463,8 +463,8 @@ export function EasterEgg() {
   }, [reduced]);
   if (!toast) return null;
   return (
-    <div className="fixed bottom-6 left-1/2 z-[90] -translate-x-1/2">
-      <div className="pop border-2 border-sun bg-midnight px-6 py-3 shadow-[6px_6px_0_rgba(255,75,46,0.5)]">
+    <div className="fixed bottom-6 left-1/2 z-[90] w-max max-w-[calc(100vw-2rem)] -translate-x-1/2">
+      <div className="pop border-2 border-sun bg-midnight px-4 py-3 text-center shadow-[6px_6px_0_rgba(255,75,46,0.5)] sm:px-6">
         <p className="font-mono text-[11px] uppercase tracking-[0.25em] text-sun">
           The museum heard you — +5 hellos
         </p>
@@ -495,7 +495,7 @@ export function Footer() {
             just say hello at the door.
           </p>
         </div>
-        <div className="grid grid-cols-2 gap-x-10 gap-y-2">
+        <div className="grid grid-cols-2 gap-x-6 gap-y-2 sm:gap-x-10">
           {NAV.map((n) => (
             <a
               key={n.href}

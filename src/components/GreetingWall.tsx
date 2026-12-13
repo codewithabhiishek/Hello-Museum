@@ -175,13 +175,13 @@ export function GreetingWall() {
               );
             })}
           </div>
-          <label className="relative block w-full max-w-xs">
+          <label className="relative block w-full lg:max-w-xs">
             <span className="sr-only">Search greetings</span>
             <input
               value={query}
               onChange={(e) => setQuery(e.target.value)}
               placeholder="Search a language…"
-              className="w-full border-2 border-chalk/20 bg-transparent px-4 py-2.5 font-mono text-sm text-chalk placeholder:text-chalk/35 focus:border-sun"
+              className="w-full border-2 border-chalk/20 bg-transparent py-2.5 pl-4 pr-24 font-mono text-sm text-chalk placeholder:text-chalk/35 focus:border-sun"
             />
             <span className="pointer-events-none absolute right-3 top-1/2 -translate-y-1/2 font-mono text-[10px] uppercase tracking-widest text-chalk/35">
               {filtered.length} found
