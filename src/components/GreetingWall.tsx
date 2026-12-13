@@ -29,7 +29,7 @@ function ExhibitLabel({ g, onClose, onShuffle }: { g: Greeting; onClose: () => v
 
   return (
     <div
-      className="fixed inset-0 z-[80] flex items-center justify-center p-4"
+      className="fixed inset-0 z-[80] flex items-center justify-center p-3 sm:p-4"
       role="dialog"
       aria-modal="true"
       aria-label={`${g.word} — ${g.lang} greeting`}
@@ -39,7 +39,7 @@ function ExhibitLabel({ g, onClose, onShuffle }: { g: Greeting; onClose: () => v
         onClick={onClose}
         aria-label="Close exhibit label"
       />
-      <article className="pop relative w-full max-w-lg border-4 border-midnight bg-sun text-midnight shadow-[14px_14px_0_rgba(255,75,46,0.45)]">
+      <article className="pop relative max-h-[90dvh] w-full max-w-lg overflow-y-auto border-4 border-midnight bg-sun text-midnight shadow-[10px_10px_0_rgba(255,75,46,0.45)] sm:shadow-[14px_14px_0_rgba(255,75,46,0.45)]">
         <div className="flex items-center justify-between border-b-4 border-midnight bg-chalk px-4 py-2.5 sm:px-6">
           <p className="flex items-center gap-2 font-mono text-[10px] uppercase tracking-[0.3em] text-midnight/70">
             <Asterisk className="h-3 w-3 shrink-0 text-signal" />
@@ -54,7 +54,7 @@ function ExhibitLabel({ g, onClose, onShuffle }: { g: Greeting; onClose: () => v
             <CloseIcon className="h-4 w-4" />
           </button>
         </div>
-        <div className="p-6 sm:p-8">
+        <div className="p-5 sm:p-8">
           <p className="break-words font-display text-[clamp(2.3rem,9vw,4.25rem)] font-extrabold leading-[0.98] tracking-tight">
             {g.native ?? g.word}
           </p>

@@ -69,7 +69,7 @@ export function Opening() {
             className="group block w-full text-left"
             aria-label={`Currently saying ${meta.word} in ${meta.lang}. Click for another hello.`}
           >
-            <h1 className="font-display text-[clamp(3.4rem,15vw,13.5rem)] font-extrabold leading-[0.88] tracking-[-0.02em] text-chalk transition-colors duration-200 group-hover:text-sun">
+            <h1 className="break-words font-display text-[clamp(2.5rem,13vw,13.5rem)] font-extrabold leading-[0.88] tracking-[-0.02em] text-chalk transition-colors duration-200 group-hover:text-sun">
               {display}
               <span className="text-signal">.</span>
             </h1>

@@ -1,4 +1,4 @@
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { GREETINGS } from "../data/greetings";
 import { SectionHead, Reveal } from "./Chrome";
 import { chimeSound, clickSound, ringFor, speakGreeting, dialToneSound } from "../sound";
@@ -10,7 +10,8 @@ function RotaryPhone({ ringing, onDial }: { ringing: boolean; onDial?: (digit: n
     <svg
       viewBox="0 0 240 200"
       className={`h-full w-full ${ringing ? "wiggle" : ""}`}
-      aria-hidden="true"
+      role="img"
+      aria-label="Interactive rotary telephone"
     >
       {/* ring arcs */}
       <g stroke="currentColor" strokeWidth="3" strokeLinecap="round" fill="none">
@@ -45,8 +46,15 @@ function RotaryPhone({ ringing, onDial }: { ringing: boolean; onDial?: (digit: n
           <g
             key={i}
             onClick={() => onDial?.(i)}
+            onKeyDown={(e) => {
+              if (e.key === "Enter" || e.key === " ") {
+                e.preventDefault();
+                onDial?.(i);
+              }
+            }}
             role="button"
             tabIndex={0}
+            aria-label={`Dial ${i}`}
             className="cursor-pointer group"
           >
             <circle
@@ -72,7 +80,16 @@ export function PhoneBooth() {
   const [ringing, setRinging] = useState(false);
   const [bubble, setBubble] = useState("Hello!");
   const timerRef = useRef<number | null>(null);
+  const dialTimerRef = useRef<number | null>(null);
   const stopRingRef = useRef<(() => void) | null>(null);
+
+  useEffect(() => {
+    return () => {
+      if (timerRef.current) window.clearTimeout(timerRef.current);
+      if (dialTimerRef.current) window.clearTimeout(dialTimerRef.current);
+      stopRingRef.current?.();
+    };
+  }, []);
 
   const pick = (s: "edison" | "bell") => {
     clickSound();
@@ -86,14 +103,14 @@ export function PhoneBooth() {
     haptics.dial();
     if (!ringing) {
       setBubble(`Dialing line #${digit}…`);
-      const timer = window.setTimeout(() => {
+      if (dialTimerRef.current) window.clearTimeout(dialTimerRef.current);
+      dialTimerRef.current = window.setTimeout(() => {
         const matching = GREETINGS.filter((_, idx) => idx % 10 === digit);
         const pickOne = matching[Math.floor(Math.random() * matching.length)] || GREETINGS[0];
         setBubble(`${pickOne.native ?? pickOne.word}!`);
         speakGreeting(pickOne);
         addHello(1);
       }, 420);
-      return () => window.clearTimeout(timer);
     }
   };
 
